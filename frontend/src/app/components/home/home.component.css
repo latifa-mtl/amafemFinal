@@ -1,0 +1,154 @@
+.header-container{
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 100vh;
+}
+
+
+.header{
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    padding-left: 20px;
+    padding-inline: 15px;
+    background-image: url(../../../assets/images/backgrounds/zlij1png.png);
+    background-color: none;
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-size: auto 80%;
+}
+
+
+.header h1{
+    margin-top: 15%;
+    font-size: 80px;
+    text-align: center;
+    font-weight: 900;
+    color: #00712D;
+}
+
+
+.adherer-btn{
+    text-decoration: none;
+    margin-top: 25px;
+    padding:5px 25px;
+    border-radius: 10px;
+    border: 2px solid #00712D;
+    font-size: 25px;
+    font-weight: 700;
+    color: #00712D;
+    margin-bottom: 20px;
+}
+.adherer-btn:hover{
+    background-color: #005b25;
+    transform: scale(1.1);
+    color: #e5e5e5;
+}
+.social-links{
+    color: #00712D;
+    margin: 10px;
+    font-size: 40px;
+}
+.social-links:hover{
+    color: #5CB338;
+}
+/* hadi dial l'amafem */
+.amafem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #008000;
+    color: #fff;
+    background-image: url(../../../assets/images/backgrounds/header-bg1.png);
+    background-repeat: no-repeat;
+    background-position: top right;
+    background-size: 900px;
+}
+
+.amafem h1{
+    margin-top: 20%;
+    font-size: 35px;
+}
+
+.amafem p {
+    max-width: 750px;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 30px;
+}
+
+
+/* objectifs */
+.objectifs{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 30px;
+}
+.objectifs h1{
+    margin-block: 30px;
+    font-size: 40px;
+    border-bottom: 2px solid #005b25;
+}
+.objectifs-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.objectifs-card{
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 10px #00712D;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+}
+.objectifs-card i{
+    color: #00712D;
+    font-size: 50px;
+}
+.objectifs-p,.organise-card p{
+    font-size: 30px;
+    text-align: center;
+}
+
+
+
+/* hna organise... */
+
+.organise{
+    background-color: #008000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.organise-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.organise-card{
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 10px #abe4c2;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+}
+.organise-card i{
+    font-size: 50px;
+}
+.organise h1{
+    margin-block: 60px;
+    font-size: 40px;
+    border-bottom: 2px solid #fff;
+}

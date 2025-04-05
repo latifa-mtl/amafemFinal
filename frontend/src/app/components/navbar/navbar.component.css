@@ -1,0 +1,24 @@
+.navbar{
+    display: flex;
+    justify-content: space-between ;
+    align-items: center;
+    padding: 10px;
+    border-bottom:2px solid #00712D;
+}
+.nav-list{
+    list-style: none;
+    display: flex;
+    
+}
+.nav-item{
+    margin-inline:5px ;
+}
+.nav-item a{
+    text-decoration: none;
+    color: #00712D;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.nav-item a:hover{
+    color: #1B4D3E;
+}

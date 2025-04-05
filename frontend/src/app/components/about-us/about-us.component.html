@@ -1,0 +1,13 @@
+<div class="about-us-container">
+    
+    <div class="bureau-amafem">
+        <h1>Le bureau de l’Amafem</h1>
+        <div class="bureau-container">
+            <div *ngFor="let membre of femmes"  class="card-container" >
+                <img class="bureau-img" src={{membre.img}} alt="">
+                <h1>Pr. {{membre.name}}</h1>
+                <h3>{{membre.post}}</h3>
+            </div>
+        </div>
+    </div>
+</div>

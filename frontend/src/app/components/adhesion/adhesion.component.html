@@ -1,0 +1,81 @@
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)" class="form" >
+  <div class="form-container">
+    <h1 class="text-header">Leave your contact details below and we will contact you as soon as possible</h1>
+    <div class="box-container">
+      <label for="name">Nom :</label>
+      <input type="text" id="name" name="nom" ngModel >
+    </div>
+
+    <div class="box-container">
+      <label for="prenom">Prénom :</label>
+      <input type="text" id="prenom" name="prenom" ngModel >
+    </div>
+    
+    <div class="box-container">
+      <label for="dateNaissance">Date de naissance :</label>
+      <input type="date" id="dateNaissance" name="dateNaissance" ngModel >
+    </div>
+    
+    <div class="box-container">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" ngModel  >
+    </div>
+    
+    <div class="box-container">
+      <label for="numTel">Numéro de téléphone:</label>
+      <input type="tel" id="numTel" name="numTel" ngModel  >
+    </div>
+    
+    <div class="box-container">
+      <label for="profession">Profession:</label>
+      <input type="text" id="profession" name="profession" ngModel  >
+    </div>
+    
+    <div class="box-container">
+      <label for="affiliation">Affiliation:</label>
+      <input type="text" id="affiliation" name="affiliation" ngModel  >
+    </div>
+    
+    <div class="box-container">
+      <label for="">Ou avez-vous découvert l’AMAFEM?</label>
+      <select name="ou" ngModel id="">
+        <option value="">--select--</option>
+        <option value="amis">Amis</option>
+        <option value="réseaux sociaux">Réseaux sociaux</option>
+        <option value="supports médias">Supports médias</option>
+        <option value="evènements">Evènements</option>
+        <option value="autre">Autre</option>
+      </select>
+    </div>
+    
+    <div class="box-container" *ngIf="myForm.value.ou=='autre'">
+      <label for="">autre</label>
+      <input type="text"  name="laquelle" value="laquelle" ngModel >
+    </div>
+    
+    <div class="box-container">
+      <label for="">Déjà fait partie d'une association?</label>
+      <div class="ouinon">
+        <label for="">Oui</label>
+        <input type="radio"  name="deja" value="oui" ngModel >
+        <label for="">Non</label>
+        <input type="radio"  name="deja" value="non" ngModel >
+      </div>
+    </div>
+    
+    <div class="box-container" *ngIf="myForm.value.deja=='oui'">
+      <label for="">Si Oui laquelle?</label>
+      <input type="text"  name="laquelle" value="laquelle" ngModel >
+    </div>
+    
+    <div class="box-container box-texterea">
+      <label for="">Quels sont vos domaines de compétences?</label>
+      <textarea name="domaines" id="" ngModel></textarea>
+    </div>
+    <div class="box-container box-texterea">
+      <label for="">Quelles sont vos motivations pour intégrer l’AMAFEM?</label>
+      <textarea name="motivations" id="" ngModel></textarea>
+    </div>
+    <button type="submit" [disabled]="myForm.invalid">Submit</button>
+  </div>
+</form>
