@@ -11,11 +11,11 @@
     align-items:center;
     padding-left: 20px;
     padding-inline: 15px;
-    background-image: url(../../../assets/images/backgrounds/zlij1png.png);
+    background-image:url(../../../assets/images/icons/star-icon.png),url(../../../assets/images/icons/btm-star.png),url(../../../assets/images/backgrounds/zlij1png.png);
     background-color: none;
     background-repeat: no-repeat;
-    background-position: top right;
-    background-size: auto 80%;
+    background-position: 5% 10%,30% 90%,top right;
+    background-size:auto 20%,auto 30%, auto 80%;
 }
 
 
@@ -30,13 +30,14 @@
 
 .adherer-btn{
     text-decoration: none;
+    background-color: #1d5b41;
     margin-top: 25px;
-    padding:5px 25px;
-    border-radius: 10px;
+    padding:10px 30px;
+    border-radius: 3px;
     border: 2px solid #00712D;
     font-size: 25px;
     font-weight: 700;
-    color: #00712D;
+    color: #fff;
     margin-bottom: 20px;
 }
 .adherer-btn:hover{
@@ -53,29 +54,47 @@
     color: #5CB338;
 }
 /* hadi dial l'amafem */
-.amafem {
+.amafem{
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: wrap;
     min-height: 100vh;
-    background-color: #008000;
+    padding-top: 5%;
+    background-color: #1d5b41;
     color: #fff;
-    background-image: url(../../../assets/images/backgrounds/header-bg1.png);
+    background-image: url(../../../assets/images/backgrounds/bg-white-rb.png);
     background-repeat: no-repeat;
-    background-position: top right;
-    background-size: 900px;
+    background-position:bottom right;
+    background-size: 60%;
 }
 
+.amafem-container{
+    flex: 1;
+    padding: 20px;
+}
 .amafem h1{
-    margin-top: 20%;
-    font-size: 35px;
+    display: inline-block;
+    background-color:#f69d1b;
+    color: #000;
+    padding: 10px;
+    font-size: 70px;
+    font-weight: 900;
 }
 
 .amafem p {
     max-width: 750px;
-    text-align: center;
     margin-top: 20px;
     font-size: 30px;
+    text-align: justify;
+}
+.amafem-img-container{
+    flex: 1;
+    text-align: center;
+}
+.amafem-img{
+    display: inline-block;
+    border-radius: 199px 199px 0 0;
+    border: 5px solid #f69d1b;
+    box-shadow: 0 0 20px #fff;
 }
 
 
