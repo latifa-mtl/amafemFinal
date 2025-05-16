@@ -1,14 +1,29 @@
 <div class="home-container">
+
+    <div class="carousel">
+        <div class="carousel-container">
+            <div class="carousel-track" [style.transform]="'translateX(-' + currentSlide * 100 + '%)'">
+              <div class="carousel-slide" *ngFor="let slide of slides">
+                <img [src]="slide.image" alt="Slide">
+                <div class="slide-caption">
+                  <h2>{{ slide.title }}</h2>
+                  <p>{{slide.description}}</p>
+                </div>
+              </div>
+            </div>
+   
+    
+      
+        <button class="nav prev" (click)="prevSlide()">‹</button>
+        <button class="nav next" (click)="nextSlide()">›</button>
+      </div>
+    </div>
+    
     <header class="header-container">
         <div class="header">
-            <h1>Association Marocaine des <span class="header-span">Femmes & Mathématiques</span></h1>
-            <a class="adherer-btn" routerLink="/membership">Join Us</a>
-            <div class="links-container">
-                <a href=""><i class="fa-brands fa-facebook social-links"></i></a>
-                <a href=""><i class="fa-brands fa-instagram social-links"></i></a>
-                <a href=""><i class="fa-brands fa-linkedin social-links"></i></a>
-                <a href=""><i class="fa-solid fa-envelope social-links"></i></a>
-            </div>
+            <h1>Ensemble, pour une perception égalitaire des mathématiques</h1>
+            <a class="adherer-btn" routerLink="/membership">Rejoignez-nous</a>
+            
         </div>
     </header>
     <div class="amafem">
@@ -24,7 +39,7 @@
     </div>
 
     <div class="objectifs">
-        <h1>Les objectifs d'AMAFEM</h1>
+        <h1>Nos objectifs</h1>
         <div class="objectifs-container">
             <div class="objectifs-card">
                 <i class="fa-solid fa-hand-holding-heart"></i>
@@ -48,30 +63,8 @@
     </div>
 
 
+    
 
-    <div class="organise">
-        <h1>L'AMAFEM organise </h1>
-        <div class="organise-container">
-
-            <div class="organise-card">
-                <i class="fa-solid fa-people-group"></i>
-                <p>Workshops scientifiques</p>
-            </div>
-            <div class="organise-card">
-                <i class="fa-solid fa-brain"></i>
-                <p>Séminaires scientifiques</p>
-            </div>
-            <div class="organise-card">
-                <i class="fa-solid fa-book-open"></i>
-                <p>Clubs de lecture</p>
-            </div>
-            <div class="organise-card">
-                <i class="fa-solid fa-square-root-variable"></i>
-                <p>Ateliers de vulgarisation des mathématiques, jeux mathématiques</p>
-            </div>
-
-        </div>
-    </div>
-</div>
+   </div>
 
 

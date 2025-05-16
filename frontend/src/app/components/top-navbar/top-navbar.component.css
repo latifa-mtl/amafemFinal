@@ -1,0 +1,13 @@
+ul{
+    display: flex;
+    justify-content: right;
+    list-style: none;
+    background-color: #449e47;
+    color: white;
+    padding: 10px;
+}
+li{
+    margin: 0 5px;
+    padding: 5px;
+    cursor: pointer;
+}
