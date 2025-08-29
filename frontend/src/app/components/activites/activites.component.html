@@ -1,0 +1,106 @@
+<!-- activity.component.html -->
+<div class="actualites-container">
+    <div class="header-section">
+        <div class="title-wrapper">
+            <h1 class="section-title">Activités</h1>
+            <p class="section-subtitle">Découvrez nos activités et événements</p>
+        </div>
+        
+        <!-- Search and Filters -->
+        <div class="filter-section">
+            <div class="search-box">
+                <input type="text" 
+                       [(ngModel)]="searchTerm" 
+                       (input)="filterActivities()"
+                       placeholder="Rechercher une activité..."
+                       class="search-input">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="category-filters">
+                <button *ngFor="let topic of allTopics"
+                        [class.active]="selectedTopic === topic"
+                        (click)="filterByTopic(topic)">
+                    {{ topic }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Chargement des activités...</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="error-state" *ngIf="error">
+        <p>{{ error }}</p>
+        <button (click)="loadActivities()" class="retry-button">
+            <i class="fas fa-redo"></i> Réessayer
+        </button>
+    </div>
+
+    <!-- Activities Grid -->
+    <div class="news-grid" *ngIf="!loading && !error">
+        <div class="news-card" *ngFor="let activity of getCurrentPageActivities()">
+            <div class="card-image">
+                <img [src]="'data:image/jpeg;base64,'+activity.image" [alt]="activity.title">
+                <div class="topics-badges">
+                    <span class="topic-badge" *ngFor="let topic of activity.topics?.slice(0, 2)">
+                        {{ topic }}
+                    </span>
+                    <span class="topic-badge more" *ngIf="activity.topics && activity.topics.length > 2">
+                        +{{ activity.topics.length - 2 }}
+                    </span>
+                </div>
+                <div class="date-badge">
+                    <span class="day">{{ formatDate(activity.date).day }}</span>
+                    <span class="month">{{ formatDate(activity.date).month }}</span>
+                </div>
+            </div>
+            
+            <div class="card-content">
+                <h2 class="news-title">{{ activity.title }}</h2>
+                <p class="news-excerpt">{{ activity.description }}...</p>
+                
+                <div class="card-footer">
+                    <button class="read-more">
+                        <a [routerLink]="['/activities', activity.id]" class="read-more-link">
+                            Lire la suite<i class="fas fa-arrow-right"></i>
+                        </a>
+                    </button>
+                    
+                    <div class="social-share">
+                        <button (click)="shareActivity(activity, 'facebook')" title="Partager sur Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button (click)="shareActivity(activity, 'twitter')" title="Partager sur Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </button>
+                        <button (click)="shareActivity(activity, 'linkedin')" title="Partager sur LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="!loading && !error && totalPages > 1">
+        <button (click)="changePage(currentPage - 1)" 
+                [disabled]="currentPage === 1"
+                title="Page précédente">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        
+        <span>Page {{ currentPage }} sur {{ totalPages }}</span>
+        
+        <button (click)="changePage(currentPage + 1)"
+                [disabled]="currentPage === totalPages"
+                title="Page suivante">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+</div>

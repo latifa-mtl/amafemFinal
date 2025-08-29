@@ -1,0 +1,205 @@
+<div class="news-management">
+  <!-- Header -->
+  <div class="header">
+    <h1>Gestion des Actualités</h1>
+    <div class="actions">
+      <div class="search-box">
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm"
+          placeholder="Rechercher une actualité..."
+        >
+        <i class="fas fa-search"></i>
+      </div>
+      <button class="btn-add" (click)="openAddModal()">
+        <i class="fas fa-plus"></i>
+        Ajouter une actualité
+      </button>
+    </div>
+  </div>
+
+  <!-- Details Overlay -->
+  <div class="details-overlay" [class.active]="showDetails" (click)="closeDetailsOverlay($event)">
+    <div class="details-form" (click)="$event.stopPropagation()" *ngIf="selectedNews">
+      <div class="details-header">
+        <h2>{{ selectedNews.title }}</h2>
+        <button class="close-btn" (click)="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <!-- Image avec la syntaxe corrigée -->
+      <img 
+        *ngIf="selectedNews.imageData" 
+        [src]="'data:image/jpeg;base64,' + selectedNews.imageData" 
+        class="news-image" 
+        [alt]="selectedNews.title"
+      >
+      
+      <div class="details-grid">
+        <div class="detail-item">
+          <div class="detail-label">ID</div>
+          <div class="detail-value">#{{ selectedNews.id || 'N/A' }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Catégorie</div>
+          <div class="detail-value">
+            <span class="category-badge" [ngClass]="getCategoryClass(selectedNews.category)">
+              {{ selectedNews.category }}
+            </span>
+          </div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Date</div>
+          <div class="detail-value">{{ formatDate(selectedNews.date) }}</div>
+        </div>
+      </div>
+
+      <div class="description-section">
+        <h3>Description</h3>
+        <div class="description-content">
+          {{ selectedNews.description }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Chargement des actualités...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <!-- News Table -->
+  <div class="table-container" *ngIf="!loading && !error">
+    <table *ngIf="filteredNews && filteredNews.length > 0; else noNews">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Titre</th>
+          <th>Catégorie</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let newsItem of filteredNews; trackBy: trackByNewsId">
+          <td class="news-id">{{ newsItem.id || 'N/A' }}</td>
+          <td class="news-title">{{ newsItem.title }}</td>
+          <td>
+            <span class="category-badge" [ngClass]="getCategoryClass(newsItem.category)">
+              {{ newsItem.category }}
+            </span>
+          </td>
+          <td>{{ formatDate(newsItem.date) }}</td>
+          
+          <td>
+            <div class="actions-cell">
+              <button class="btn-action btn-details" (click)="viewDetails(newsItem)" title="Détails">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="btn-action btn-edit" (click)="openEditModal(newsItem)" title="Modifier">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn-action btn-delete" (click)="deleteNews(newsItem)" title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No News Message -->
+  <ng-template #noNews>
+    <div class="no-data-message">
+      <p>Aucune actualité trouvée.</p>
+    </div>
+  </ng-template>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal" *ngIf="showModal" (click)="onOverlayClick($event, 'add')">
+    <div class="modal-content form-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditing ? 'Modifier' : 'Ajouter' }} une actualité</h3>
+        <button class="close-btn" (click)="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form [formGroup]="newsForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="title">Titre</label>
+          <input 
+            type="text" 
+            id="title" 
+            formControlName="title"
+            [class.invalid]="newsForm.get('title')?.invalid && newsForm.get('title')?.touched"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea 
+            id="description"
+            formControlName="description"
+            rows="4"
+            [class.invalid]="newsForm.get('description')?.invalid && newsForm.get('description')?.touched"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Catégorie</label>
+          <select 
+            id="category" 
+            formControlName="category"
+            [class.invalid]="newsForm.get('category')?.invalid && newsForm.get('category')?.touched"
+          >
+            <option value="">Sélectionner une catégorie</option>
+            <option *ngFor="let category of categories" [value]="category">
+              {{ category }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input 
+            type="datetime-local" 
+            id="date" 
+            formControlName="date"
+            [class.invalid]="newsForm.get('date')?.invalid && newsForm.get('date')?.touched"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="image">Image {{ !isEditMode ? '*' : '' }}</label>
+          <input 
+            type="file" 
+            id="image" 
+            (change)="onFileSelected($event)"
+            accept="image/*"
+            class="form-control">
+          <small *ngIf="isEditMode" class="form-text">
+            Laissez vide pour conserver l'image actuelle
+          </small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="closeModal()">
+            Annuler
+          </button>
+          <button type="submit" class="btn-submit" [disabled]="newsForm.invalid">
+            {{ isEditing ? 'Mettre à jour' : 'Ajouter' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

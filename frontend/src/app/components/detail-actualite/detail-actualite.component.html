@@ -1,0 +1,76 @@
+<!-- HTML Template -->
+<div class="detail-container" *ngIf="actualiteDetail; else loadingOrError">
+  
+  <!-- Header Section -->
+  <div class="detail-header">
+    <div class="header-background" *ngIf="actualiteDetail?.imageData"
+       [style.backgroundImage]="'url(data:image/jpeg;base64,' + actualiteDetail.imageData + ')'">
+    </div>
+    <h1 class="detail-main-title">{{ actualiteDetail.title }}</h1>
+  </div>
+
+  <!-- Content Section -->
+  <div class="detail-content">
+    
+    <!-- Image Section -->
+    <div class="detail-image-section">
+      <img 
+        class="detail-image" 
+        [src]="'data:image/jpeg;base64,'+actualiteDetail.imageData" 
+        [alt]="actualiteDetail.title" 
+      />
+    </div>
+
+    <!-- Info Section -->
+    <div class="detail-info-section">
+      
+      <h2 class="detail-subtitle">{{ actualiteDetail.title }}</h2>
+      
+      <div class="detail-meta">
+        <div class="meta-item">
+          <div class="meta-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="meta-content">
+            <span class="meta-label">Date</span>
+            <span class="meta-value">{{ actualiteDetail.date | date: 'dd MMMM yyyy' }}</span>
+          </div>
+        </div>
+        
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Description Section -->
+  <div class="detail-description">
+    <p class="description-content">
+      {{ actualiteDetail.description }}
+    </p>
+  </div>
+
+  <!-- Back Button -->
+  <div class="detail-actions">
+    <a routerLink="/news" class="back-button">
+      <i class="fas fa-arrow-left"></i>      Retour aux actualités
+    </a>
+  </div>
+
+</div>
+
+<ng-template #loadingOrError>
+  <div class="detail-container">
+    <div class="loading-error-wrapper">
+      <p *ngIf="loading" class="loading-state">
+        <i class="icon-spinner"></i>
+        Chargement...
+      </p>
+      <p *ngIf="error" class="error-state">
+        <i class="icon-alert"></i>
+        {{ error }}
+      </p>
+    </div>
+  </div>
+</ng-template>

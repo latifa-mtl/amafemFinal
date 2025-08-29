@@ -1,13 +1,82 @@
 <div class="about-us-container">
-    
-    <div class="bureau-amafem">
-        <h1 class="bureau-header">Les membres du bureau</h1>
-        <div class="bureau-container">
-            <div *ngFor="let membre of femmes"  class="card-container" >
-                <img class="bureau-img" src={{membre.img}} alt="">
-                <h1>{{membre.name}}</h1>
-                <h3>{{membre.post}}</h3>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1>Association Marocaine des Femmes & Mathématiques</h1>
+        <p class="founding-date">Créée le 31 octobre 2017</p>
+    </section>
+
+    <!-- Main Description -->
+    <section class="description-section">
+        <div class="description-content">
+            <p>Créée par des professeur-e-s universitaires pour créer un cadre de travail autour des mathématiques.</p>
+        </div>
+    </section>
+
+
+    <!-- Activities Section -->
+    <section class="activities-section">
+        <h2>Nos Activités</h2>
+        <div class="activities-grid">
+            <div class="activity-card">
+                <h3>Conférences</h3>
+                <p>L'histoire des mathématiques, les grandes questions philosophiques et les questions d'actualités</p>
+            </div>
+            <div class="activity-card">
+                <h3>Workshops</h3>
+                <p>Workshops scientifiques et séminaires</p>
+            </div>
+            <div class="activity-card">
+                <h3>Clubs de lecture</h3>
+                <p>Discussions et partage de connaissances</p>
+            </div>
+            <div class="activity-card">
+                <h3>Ateliers</h3>
+                <p>Vulgarisation des mathématiques et jeux mathématiques</p>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision-section">
+        <h2>Notre Vision</h2>
+        <div class="vision-cards">
+            <div class="vision-card">
+                <h3>Institution Active</h3>
+                <p>Contribuer activement au développement de l'enseignement, de la recherche et de l'apprentissage égalitaire des mathématiques</p>
+            </div>
+            <div class="vision-card">
+                <h3>Référence Nationale</h3>
+                <p>Devenir une association de référence nationale, en harmonie avec la dynamique internationale et être leader en Afrique-moyen orient</p>
+            </div>
+            <div class="vision-card">
+                <h3>Expertise Mondiale</h3>
+                <p>Être une association de référence mondiale, reconnue par son expertise en matière de développement des mathématiques</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bureau Section -->
+    <section class="bureau-amafem">
+        <h2 class="bureau-header">Le Bureau de l'AMAFEM</h2>
+        <div class="bureau-container">
+            <div *ngFor="let membre of femmes" class="card-container">
+                <img class="bureau-img" [src]="membre.img" [alt]="membre.name">
+                <h3>{{membre.name}}</h3>
+                <p class="post">{{membre.post}}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members Section -->
+    <section class="members-section">
+        <h2>Les Membres de l'Association</h2>
+        <div class="members-list">
+            <ul>
+                <li>M. Abderrahim MOUHTADI</li>
+                <li>Pr. Amina FACHAR</li>
+                <li>Pr. Faouzia Benabbou</li>
+                <li>Pr. Malika IZID</li>
+            </ul>
+        </div>
+    </section>
 </div>

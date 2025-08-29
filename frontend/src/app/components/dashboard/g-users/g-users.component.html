@@ -1,0 +1,147 @@
+<div class="users-management">
+    <div class="header">
+        <h2>Gestion des Utilisateurs</h2>
+        <div class="actions">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    [(ngModel)]="searchTerm"
+                    placeholder="Rechercher un utilisateur..."
+                >
+                <i class="fas fa-search"></i>
+            </div>
+            <button class="btn-add" (click)="openAddModal()">
+                <i class="fas fa-plus"></i>
+                Ajouter un utilisateur
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Chargement des utilisateurs...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-message" *ngIf="error">
+        {{ error }}
+    </div>
+
+    <!-- Users Table -->
+    <div class="table-container">
+        <ng-container *ngIf="!loading && !error">
+            <table *ngIf="users && users.length > 0; else noUsers">
+                <thead>
+                    <tr>
+                        <th>Nom </th>
+                        <th>Prenom </th>
+                        <th>Nom d'utilisateur</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of filteredUsers; trackBy: trackByUserId">
+                    <td class="user-name">
+                         {{ user.lastName }}
+                    </td>
+                    <td class="user-name">
+                         {{ user.firstName }}
+                    </td>
+                    <td>{{ user.username }}</td>
+                    <td class="actions">
+                        <button class="btn-action btn-edit" (click)="openEditModal(user)" title="Modifier">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-action btn-delete" (click)="deleteUser(user)" title="Supprimer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        </ng-container>
+    </div>
+
+    <!-- No Users Message -->
+    <ng-template #noUsers>
+        <div class="no-data-message">
+            <p>Aucun utilisateur trouvé.</p>
+        </div>
+    </ng-template>
+
+    <!-- Modal -->
+    <div class="modal" *ngIf="showModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>{{ isEditing ? 'Modifier' : 'Ajouter' }} un utilisateur</h3>
+                <button class="close-btn" (click)="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label for="firstName">Prénom</label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        formControlName="firstName"
+                        [class.invalid]="userForm.get('firstName')?.invalid && userForm.get('firstName')?.touched"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Nom</label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        formControlName="lastName"
+                        [class.invalid]="userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Nom d'utilisateur</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        formControlName="username"
+                        [class.invalid]="userForm.get('username')?.invalid && userForm.get('username')?.touched"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        {{ isEditing ? 'Mot de passe (laisser vide pour ne pas changer)' : 'Mot de passe' }}
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        formControlName="password"
+                        [class.invalid]="userForm.get('password')?.invalid && userForm.get('password')?.touched"
+                    >
+                </div>
+
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" (click)="closeModal()">Annuler</button>
+                    <button 
+                        type="submit" 
+                        class="btn-submit" 
+                        [disabled]="userForm.invalid"
+                    >
+                        {{ isEditing ? 'Mettre à jour' : 'Ajouter' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Debug Info (remove in production) -->
+    <div class="debug-info" style="display: none;">
+        <p>Total Users: {{ users.length }}</p>
+        <p>Loading: {{ loading }}</p>
+        <p>Error: {{ error }}</p>
+    </div>
+</div>

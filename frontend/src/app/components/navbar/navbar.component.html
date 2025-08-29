@@ -1,12 +1,30 @@
 <nav class="navbar">
-    <img class="nav-logo" src="../../../assets/images/logos/amafem-logo.jpg" alt="">
-    <ul class="nav-list">
+    <div class="nav-brand">
+        <img class="nav-logo" src="../../../assets/images/logos/amafem-logo.jpg" alt="AMAFEM Logo">
+        <button class="nav-toggle" [class.active]="isMenuOpen" (click)="toggleMenu()">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </div>
+    <ul class="nav-list" [class.active]="isMenuOpen">
         <li class="nav-item"><a routerLink="">Accueil</a></li>
         <li class="nav-item"><a routerLink="about-us">À propos</a></li>
-        <li class="nav-item"><a routerLink="activites">Activités</a></li>
-        <li class="nav-item"><a routerLink="club-lecture">café-mathématiques</a></li>
+        <li class="nav-item"><a routerLink="activities">Activités</a></li>
+        <li class="nav-item"><a routerLink="cafe-mathematique">café-mathématiques</a></li>
         <li class="nav-item"><a routerLink="news">Actualités</a></li>
         <li class="nav-item"><a routerLink="membership">Adhésion</a></li>
+        
+        <!-- Admin link -->
+        <li class="nav-item" *ngIf="currentUser?.role === 'ADMIN'">
+            <a routerLink="dashboard">Dashboard</a>
+        </li>
+
+        <!-- Auth buttons -->
+        <!-- <li class="nav-item auth-buttons" *ngIf="!currentUser">
+            <a routerLink="login" class="login-btn">Se connecter</a>
+        </li> -->
+        
         
     </ul>
 </nav>

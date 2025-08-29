@@ -1,64 +1,75 @@
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, NgModel, ReactiveFormsModule, Validators } from '@angular/forms';
-import { BrowserModule } from '@angular/platform-browser';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-// import { AuthService } from '../../services/auth.service'; // You'll need to create this service
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [
-     CommonModule,
-    ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   loginForm: FormGroup;
-  isLoading = false;
-  errorMessage = '';
+  error: string | null = null;
+  loading = false;
 
   constructor(
     private fb: FormBuilder,
-    // private authService: AuthService,
+    private authService: AuthService,
     private router: Router
   ) {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]]
+      username: ['', [Validators.required]],
+      password: ['', [Validators.required]]
     });
   }
 
-  onSubmit() {
-    if (this.loginForm.invalid) {
-      return;
+  ngOnInit(): void {
+    // Redirect if already logged in
+    if (this.authService.isLoggedIn()) {
+      this.router.navigate(['/']);
     }
-
-    this.isLoading = true;
-    this.errorMessage = '';
-
-    const { email, password } = this.loginForm.value;
-
-    // this.authService.login(email, password).subscribe({
-    //   next: () => {
-    //     this.router.navigate(['/dashboard']); // Redirect to your desired route after login
-    //   },
-    //   error: (err) => {
-    //     this.errorMessage = err.message || 'Login failed. Please try again.';
-    //     this.isLoading = false;
-    //   },
-    //   complete: () => {
-    //     this.isLoading = false;
-    //   }
-    // });
   }
 
-  get email() {
-    return this.loginForm.get('email');
-  }
-
-  get password() {
-    return this.loginForm.get('password');
+  onSubmit(): void {
+    if (this.loginForm.valid) {
+      this.loading = true;
+      this.error = null;
+      
+      const { username, password } = this.loginForm.value;
+      
+      this.authService.login(username, password).subscribe({
+        next: (response) => {
+          this.loading = false;
+          // Log the response for debugging
+          console.log('Login response:', response);
+          
+          if (response && response.user) {
+            if (response.user.role === 'ADMIN') {
+              this.router.navigate(['/dashboard']);
+            } else {
+              this.router.navigate(['/']);
+            }
+          } else {
+            this.error = 'Erreur de connexion: données utilisateur invalides';
+          }
+        },
+        error: (err) => {
+          this.loading = false;
+          console.error('Login error:', err);
+          
+          if (err.error?.message) {
+            this.error = err.error.message;
+          } else if (err.message) {
+            this.error = err.message;
+          } else {
+            this.error = 'Erreur lors de la connexion. Veuillez réessayer.';
+          }
+        }
+      });
+    }
   }
 }

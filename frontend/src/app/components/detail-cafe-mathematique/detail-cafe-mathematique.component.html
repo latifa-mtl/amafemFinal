@@ -1,0 +1,88 @@
+<!-- detail-cafe-mathematique.component.html -->
+<div class="detail-container" *ngIf="!loading && !error && cafeDetail">
+
+  <!-- Header Section -->
+  <div class="detail-header">
+    <div class="header-background" *ngIf="cafeDetail?.image"
+       [style.backgroundImage]="'url(data:image/jpeg;base64,' + cafeDetail.image + ')'">
+    </div>
+    <h1 class="detail-main-title">{{ cafeDetail.title }}</h1>
+  </div>
+
+
+  <!-- Content Section -->
+  <div class="detail-content">
+    
+    <!-- Image Section -->
+    <div class="detail-image-section">
+      <img 
+        class="detail-image" 
+        [src]="'data:image/jpeg;base64,'+cafeDetail.image" 
+        [alt]="cafeDetail.title" 
+      />
+    </div>
+
+    <!-- Info Section -->
+    <div class="detail-info-section">
+      
+      <h2 class="detail-subtitle">{{ cafeDetail.title }}</h2>
+      
+      <div class="detail-meta">
+        <div class="meta-item">
+          <div class="meta-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="meta-content">
+            <span class="meta-label">Date</span>
+            <span class="meta-value">{{ cafeDetail.date | date: 'dd MMMM yyyy' }}</span>
+          </div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">
+            <i class="fas fa-tag"></i> <!-- icône catégorie -->
+          </div>
+        
+          <div class="meta-content">
+            <span class="meta-label">CATÉGORIE</span>
+            <span class="meta-value">{{ cafeDetail.category }}</span>
+          </div>
+        </div> 
+        
+        </div>
+    </div>
+  </div>
+
+  <!-- Description Section -->
+  <div class="detail-description">
+    <p class="description-content">
+      {{ cafeDetail.description }}
+    </p>
+  </div>
+
+  <div class="detail-actions">
+    <a routerLink="/cafe-mathematique" class="back-button">
+    <i class="fas fa-arrow-left"></i> Retour aux cafés mathématiques
+  </a></div>
+  
+</div>
+
+<!-- Loading State -->
+<div class="loading-state" *ngIf="loading">
+  <div class="spinner"></div>
+  <p>Chargement du café mathématique...</p>
+</div>
+
+<ng-template #loadingOrError>
+  <div class="detail-container">
+    <div class="loading-error-wrapper">
+      <p *ngIf="loading" class="loading-state">
+        <i class="icon-spinner"></i>
+        Chargement...
+      </p>
+      <p *ngIf="error" class="error-state">
+        <i class="icon-alert"></i>
+        {{ error }}
+      </p>
+    </div>
+  </div>
+</ng-template>

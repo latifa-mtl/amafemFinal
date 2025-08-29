@@ -1,0 +1,91 @@
+<!-- detail-activity.component.html -->
+<div class="detail-container" *ngIf="!loading && !error && activityDetail">
+
+  <!-- Header Section -->
+  <div class="detail-header">
+    <div class="header-background" *ngIf="activityDetail?.image"
+       [style.backgroundImage]="'url(data:image/jpeg;base64,' + activityDetail.image + ')'">
+    </div>
+    <h1 class="detail-main-title">{{ activityDetail.title }}</h1>
+  </div>
+
+
+  <!-- Content Section -->
+  <div class="detail-content">
+    
+    <!-- Image Section -->
+    <div class="detail-image-section">
+      <img 
+        class="detail-image" 
+        [src]="'data:image/jpeg;base64,'+activityDetail.image" 
+        [alt]="activityDetail.title" 
+      />
+    </div>
+
+    <!-- Info Section -->
+    <div class="detail-info-section">
+      
+      <h2 class="detail-subtitle">{{ activityDetail.title }}</h2>
+      
+      <div class="detail-meta">
+        <div class="meta-item">
+          <div class="meta-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="meta-content">
+            <span class="meta-label">Date</span>
+            <span class="meta-value">{{ activityDetail.date | date: 'dd MMMM yyyy' }}</span>
+          </div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-icon">
+            <i class="fas fa-tag"></i> <!-- icône catégorie -->
+          </div>
+        
+          <div class="topics-section" *ngIf="activityDetail.topics && activityDetail.topics.length > 0">
+            <span class="meta-label">Topics:</span>
+            <div class="topics-container">
+              <span class="meta-value" *ngFor="let topic of activityDetail.topics">
+                {{ topic }}
+              </span>
+            </div>
+          </div>
+        </div> 
+      </div>
+    </div>
+  </div>
+
+
+    <!-- Description Section -->
+  <div class="detail-description">
+    <p class="description-content">
+      {{ activityDetail.description }}
+    </p>
+  </div>
+  
+
+
+  
+  
+  <!-- Back Button -->
+  <div class="detail-actions">
+    <a routerLink="/activities" class="back-button">
+      <i class="fas fa-arrow-left"></i> Retour aux activités
+    </a>
+  </div>
+</div>
+
+<ng-template #loadingOrError>
+  <div class="detail-container">
+    <div class="loading-error-wrapper">
+      <p *ngIf="loading" class="loading-state">
+        <i class="icon-spinner"></i>
+        Chargement...
+      </p>
+      <p *ngIf="error" class="error-state">
+        <i class="icon-alert"></i>
+        {{ error }}
+      </p>
+    </div>
+  </div>
+</ng-template>

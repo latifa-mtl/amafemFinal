@@ -1,0 +1,205 @@
+<div class="cafe-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>Gestion des Cafés Mathématiques</h1>
+    <div class="actions">
+      <div class="search-box">
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()"
+          placeholder="Rechercher un café mathématique..."
+        >
+        <i class="fas fa-search"></i>
+      </div>
+      <button class="btn-add" (click)="openAddModal()">
+        <i class="fas fa-plus"></i>
+        Ajouter un café
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Chargement des cafés mathématiques...</p>
+  </div>
+
+  <!-- Cafes Table -->
+  <div *ngIf="!isLoading" class="table-container">
+    <table class="cafes-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>TITRE</th>
+          <th>CATÉGORIE</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cafe of filteredCafes" class="table-row">
+          <td class="id-cell">{{ cafe.id }}</td>
+          <td class="title-cell">{{ cafe.title }}</td>
+          <td class="category-cell">
+            <span class="badge" >
+              {{ cafe.category.toUpperCase() }}
+            </span>
+          </td>
+          
+          <td class="actions-cell">
+            <button class="action-btn view-btn" (click)="viewDetails(cafe)" title="Voir les détails">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="action-btn edit-btn" (click)="editCafe(cafe)" title="Modifier">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="action-btn delete-btn" (click)="deleteCafe(cafe.id!)" title="Supprimer">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredCafes.length === 0" class="empty-state">
+      <p>Aucun café mathématique trouvé</p>
+    </div>
+  </div>
+
+  <!-- View Details Modal -->
+  <div *ngIf="showModal" class="modal-overlay" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ selectedCafe?.title }}</h2>
+        <button class="close-btn" (click)="closeModal()">×</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="cafe-image" *ngIf="selectedCafe?.image">
+          <img [src]="'data:image/jpeg;base64,'+selectedCafe?.image" [alt]="selectedCafe?.title" class="cafe-img">
+        </div>
+        <div class="cafe-image" *ngIf="!selectedCafe?.image">
+          <div class="image-placeholder">
+            <i class="fas fa-coffee"></i>
+            <span>Aucune image</span>
+          </div>
+        </div>
+        
+        <div class="cafe-details">
+          <div class="detail-row">
+            <div class="detail-item">
+              <label>ID</label>
+              <span>{{ selectedCafe?.id }}</span>
+            </div>
+            <div class="detail-item">
+              <label>Catégorie</label>
+              <span class="badge" >
+                {{ selectedCafe?.category?.toUpperCase() }}
+              </span>
+            </div>
+          </div>
+          
+          <div class="detail-row">
+            <div class="detail-item">
+              <label>Date</label>
+              <span>{{ formatDate(selectedCafe?.date!) }}</span>
+            </div>
+          </div>
+          
+          <div class="description-section">
+            <label>Description</label>
+            <p>{{ selectedCafe?.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div *ngIf="showAddModal" class="modal-overlay" (click)="closeAddModal()">
+    <div class="modal-content form-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ selectedCafe?.id ? 'Modifier' : 'Ajouter' }} un café mathématique</h2>
+        <button class="close-btn" (click)="closeAddModal()">×</button>
+      </div>
+      
+      <form (ngSubmit)="submitCafe()" class="cafe-form">
+        <div class="form-group">
+          <label for="title">Titre *</label>
+          <input 
+            type="text" 
+            id="title" 
+            [ngClass]="{ 'is-invalid': formErrors.title }"
+            [(ngModel)]="newCafe.title" 
+            name="title"
+            required
+            class="form-control">
+        </div>
+        
+     
+
+        <div class="form-group">
+          <label for="category">Catégorie *</label>
+          <input 
+            list="categoriesList"  
+            [(ngModel)]="newCafe.category" 
+            name="category" 
+            id="category" 
+            class="form-control" 
+            required 
+            [ngClass]="{ 'is-invalid': formErrors.category }"
+            placeholder="Saisir ou choisir une catégorie">
+          
+          <datalist id="categoriesList">
+            <option *ngFor="let cat of categories" [value]="cat"></option>
+          </datalist>
+        </div>
+
+        
+        <div class="form-group">
+          <label for="date">Date *</label>
+          <input 
+            type="date" 
+            id="date" 
+            [ngClass]="{ 'is-invalid': formErrors.date}"
+            [(ngModel)]="newCafe.date" 
+            name="date"
+            required
+            class="form-control">
+        </div>
+        
+        <div class="form-group">
+          <label for="description">Description *</label>
+          <textarea 
+            id="description" 
+            [(ngModel)]="newCafe.description"
+            [ngClass]="{ 'is-invalid': formErrors.description}" 
+            name="description"
+            required
+            rows="4"
+            class="form-control"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="image">Image</label>
+          <input 
+            type="file" 
+            id="image" 
+            (change)="onFileSelected($event)"
+            accept="image/*"
+            class="form-control">
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="closeAddModal()">
+            Annuler
+          </button>
+          <button type="submit" class="btn btn-primary">
+            {{ selectedCafe?.id ? 'Modifier' : 'Ajouter' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

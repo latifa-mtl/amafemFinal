@@ -1,13 +1,14 @@
 <div class="container">
-
-  <div class="navbar-container">
+  <div class="navbar-container" *ngIf="!isDashboardRoute">
     <app-top-navbar></app-top-navbar>
     <app-navbar></app-navbar>
   </div>
+
   <div class="main-container">
     <router-outlet></router-outlet>
   </div>
-  <div class="footer-container">
+  
+  <div class="footer-container" *ngIf="!isDashboardRoute">
     <app-footer></app-footer>
   </div>
 </div>

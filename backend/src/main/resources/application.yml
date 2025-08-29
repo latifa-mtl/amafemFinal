@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/amafem
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+paypal:
+  client-id: AVZdvQMZlFR9YNc67O7MgztUDNavUaETHJx0Kylsnxr6qUs23Rt085oEb_oYLIE2ScGeldUwWeUGcLrd
+  client-secret: EKbg4rO5CzdEQY6rLiwidmeEYRIEBZeZyz6Q_CXgLg3rzHVxEooToLbuF9f0qrs_NqxH003SqcE-Cq5D
+  mode: sandbox
+  success:
+    url: http://localhost:8080/paymant/success
+  cancel:
+    url: http://localhost:8080/paymant/cancel

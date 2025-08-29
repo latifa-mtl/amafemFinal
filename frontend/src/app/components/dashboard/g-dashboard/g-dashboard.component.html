@@ -1,0 +1,83 @@
+<div class="dashboard-container">
+        <div class="header">
+            <h2>Tableau de Bord</h2>
+            <p>Ensemble des statistiques et activités récentes</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card news">
+                <div class="stat-content">
+                    <div class="stat-info">
+                        <p class="label">Actualités</p>
+                        <p class="value" id="totalNews">{{ stats.totalNews }}</p>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card activity">
+                <div class="stat-content">
+                    <div class="stat-info">
+                        <p class="label">Activités</p>
+                        <p class="value" id="totalActivities">{{ stats.totalActivities }}</p>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card adhesion">
+                <div class="stat-content">
+                    <div class="stat-info">
+                        <p class="label">Adhésions</p>
+                        <p class="value" id="totalAdhesions">{{ stats.totalAdhesions }}</p>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card cafe">
+                <div class="stat-content">
+                    <div class="stat-info">
+                        <p class="label">Café Maths</p>
+                        <p class="value" id="totalCafeMaths">{{ stats.totalCafeMathematiques }}</p>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-section">
+            <div class="recent-box">
+                <h3>Actualités Récentes</h3>
+                <div class="scroll-box" id="recentNews">
+                  <div *ngFor="let news of recentNews" class="info-card">
+                    <h4>{{ news.title }}</h4>
+                    <p>{{ news.description }}</p>
+                    <small>{{ news.date | date: 'short' }}</small>
+                  </div>
+                </div>
+            </div>
+
+            <div class="recent-box">
+                <h3>Activités Récentes</h3>
+                <div class="scroll-box" id="recentActivities">
+                    <div *ngFor="let act of recentActivities" class="info-card">
+                      <h4>{{ act.title }}</h4>
+                      <p>{{ act.description }}</p>
+                      <small>{{ act.date | date: 'short' }}</small>
+                      <div class="topics">
+                        <span *ngFor="let topic of act.topics" class="topic">{{ topic }}</span>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

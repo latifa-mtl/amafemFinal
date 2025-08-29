@@ -1,0 +1,70 @@
+<div class="app-container">
+        <button class="mobile-toggle" onclick="toggleMobileNav()">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="sidebar">
+            <div class="nav-header">
+                <div class="user-profile">
+                    <img class="nav-logo" src="../../../assets/images/images/dafaultImage.jpg" alt="AMAFEM Logo">
+                    <div class="user-info">
+                        <h6>{{userFullName}}</h6>
+                        <div class="user-role">Administrateur</div>
+                    </div>
+                </div>
+                <button class="logout-button" (click)="logout()">Se déconnecter</button>
+            </div>
+
+            <div class="nav-content">
+                <ul class="nav-list">
+                    <li class="nav-item" routerLinkActive="active">
+                        <a routerLink="/dashboard/mydashboard">
+                            <i class="fas fa-chart-line"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item" routerLinkActive="active">
+                        <a routerLink="/dashboard/users">
+                            <i class="fas fa-users-cog"></i>
+                            Gestion des users
+                        </a>
+                    </li>
+                    <li class="nav-item" routerLinkActive="active">
+                        <a routerLink="/dashboard/cafe-mathematique">
+                            <i class="fas fa-coffee"></i>
+                            Café-mathématiques
+                        </a>
+                    </li>
+                    <li class="nav-item" routerLinkActive="active">
+                        <a routerLink="/dashboard/news">
+                            <i class="fas fa-newspaper"></i>
+                            Gestion des actualités
+                        </a>
+                    </li>
+                    <li class="nav-item" routerLinkActive="active">
+                        <a routerLink="/dashboard/activities">
+                            <i class="fas fa-calendar-alt"></i>
+                            Gestion des activités
+                        </a>
+                    </li>
+                    <li class="nav-item" routerLinkActive="active">
+                        <a routerLink="/dashboard/adhesions">
+                            <i class="fas fa-user-plus"></i>
+                            Gestion des adhésions
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-footer" routerLinkActive="active">
+                <a routerLink="/" class="home-button">
+                    <i class="fas fa-arrow-left"></i>
+                    Retour à l'accueil
+                </a>
+            </div>
+        </nav>
+
+        <div class="outlet">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
